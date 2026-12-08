@@ -1,0 +1,15 @@
+projection;
+strict ( 2 );
+use side effects;
+
+define behavior for ZC_ZEPTO_HDR alias ZeptoHeader
+{
+  use association _Items;
+}
+
+define behavior for ZC_ZEPTO_ITEM alias ZeptoItem
+{
+  use association _Header;
+  use action downloadZeptoData;
+  use action createSalesOrder;
+}

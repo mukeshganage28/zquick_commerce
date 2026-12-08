@@ -1,0 +1,8 @@
+projection;
+strict ( 2 );
+use side effects;
+
+define behavior for ZC_ZEPTO_SO_MAP alias ZeptoOrder
+{
+  use action downloadZeptoData;
+}

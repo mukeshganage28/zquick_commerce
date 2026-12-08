@@ -1,0 +1,5 @@
+CLASS zbp_i_shopify_mapping DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_shopify_mapping.
+ENDCLASS.
+
+CLASS zbp_i_shopify_mapping IMPLEMENTATION.
+ENDCLASS.

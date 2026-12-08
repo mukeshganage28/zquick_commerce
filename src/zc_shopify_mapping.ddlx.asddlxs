@@ -1,0 +1,63 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { typeName: 'Shopify Order',
+                  typeNamePlural: 'Shopify Orders',
+                  title: { type: #STANDARD, value: 'OrderNumber' } }
+annotate view ZC_SHOPIFY_mapping with
+{
+  @UI.facet: [{ id: 'General', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+                label: 'Order Details', position: 10 }]
+
+  @UI.hidden: true
+  Uuid;
+
+  // Three search fields plus the action dropdown
+  @UI: { lineItem:       [ { position: 10 },
+                           { type: #FOR_ACTION, dataAction: 'createSalesOrder',
+                             label: 'Create' },
+                           { type: #FOR_ACTION, dataAction: 'updateSalesOrder',
+                             label: 'Update' },
+                           { type: #FOR_ACTION, dataAction: 'cancelSalesOrder',
+                             label: 'Cancel' } ],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Shopify Order ID'
+  ShopifyId;
+
+  @UI: { lineItem: [{ position: 20 }], identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Confirmation Number'
+  ConfirmationNumber;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }] }
+  OrderNumber;
+
+  @UI: { lineItem: [{ position: 35 }], selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Action'
+  ActionCategory;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  Sku;
+  @UI.lineItem: [{ position: 50 }]
+  LineItemQuantity;
+  @UI.lineItem: [{ position: 60 }]
+  Method;
+  @UI.lineItem: [{ position: 70 }]
+  SalesOrderType;
+  @UI.lineItem: [{ position: 80 }]
+  SapMaterial;
+  @UI.lineItem: [{ position: 90 }]
+  SapCustomer;
+  @UI.lineItem: [{ position: 100 }]
+  SapPlant;
+  @UI.lineItem: [{ position: 110 }]
+  DistrChannel;
+  @UI.lineItem: [{ position: 120 }]
+  Division;
+  @UI: { lineItem: [{ position: 130 }], identification: [{ position: 130 }] }
+  SalesOrder;
+  @UI: { lineItem: [{ position: 140 }], identification: [{ position: 140 }] }
+  SoStatus;
+  @UI: { lineItem: [{ position: 150 }], identification: [{ position: 150 }] }
+  SoMessage;
+}

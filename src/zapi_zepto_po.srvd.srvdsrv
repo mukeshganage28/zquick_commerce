@@ -1,0 +1,4 @@
+@EndUserText.label: 'Zepto Purchase Order Web API'
+define service ZAPI_ZEPTO_PO {
+  expose ZC_ZEPTO_PO as ZeptoPO;
+}

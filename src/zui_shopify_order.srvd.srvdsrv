@@ -1,0 +1,4 @@
+@EndUserText.label: 'Shopify Order Service'
+define service ZUI_SHOPIFY_ORDER {
+  expose ZC_SHOPIFY_ORDER as ShopifyOrder;
+}

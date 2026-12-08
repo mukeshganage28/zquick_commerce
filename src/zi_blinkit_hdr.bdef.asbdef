@@ -1,0 +1,26 @@
+unmanaged implementation in class zbp_i_blinkit_hdr unique;
+strict ( 2 );
+
+define behavior for ZI_BLINKIT_HDR alias BlinkitHeader
+lock master
+authorization master ( instance )
+{
+  field ( readonly ) ExportId, Description, Attachment, MimeType, FileName,LastGeneratedAt;
+  association _Items;
+}
+
+define behavior for ZI_BLINKIT_ITEM alias BlinkitItem
+lock dependent by _Header
+authorization dependent by _Header
+{
+  field ( readonly ) ExportId, PoNumber, ItemId;
+  association _Header;
+
+  action downloadBlinkitData result [1] $self;
+  action createSalesOrder result [1] $self;
+
+  side effects {
+    action downloadBlinkitData affects entity _Header;
+    action createSalesOrder affects $self;
+  }
+}

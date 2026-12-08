@@ -1,0 +1,62 @@
+@Metadata.layer: #CORE
+annotate entity ZC_ZEPTO_ITEM with
+{
+  @UI.hidden: true
+  ExportId;
+
+////  @UI.lineItem: [
+////    { position: 10, label: 'Zepto PO' },
+////    { type: #FOR_ACTION,
+////      dataAction: 'downloadZeptoData',
+////      label: 'Generate Excel File',
+////      invocationGrouping: #CHANGE_SET }
+////  ]
+
+  @UI.lineItem: [
+    { position: 10, label: 'Zepto PO' },
+    { type: #FOR_ACTION,
+      dataAction: 'createSalesOrder',
+      label: 'Create Sales Order',
+      invocationGrouping: #CHANGE_SET }
+  ]
+  @UI.selectionField: [{ position: 10 }]
+  PoCode;
+
+  @UI.lineItem: [{ position: 20, label: 'Zepto SKU' }]
+  SkuCode;
+
+  @UI.lineItem: [{ position: 30, label: 'Order Type' }]
+  SalesOrderType;
+
+  @UI.lineItem: [{ position: 40, label: 'Sales Org' }]
+  SalesOrg;
+
+  @UI.lineItem: [{ position: 50, label: 'Distr. Channel' }]
+  DistrChannel;
+
+  @UI.lineItem: [{ position: 60, label: 'Division' }]
+  Division;
+
+  @UI.lineItem: [{ position: 70, label: 'SAP Customer' }]
+  SoldToParty;
+
+  @UI.lineItem: [{ position: 80, label: 'SAP Material' }]
+  SapMaterial;
+
+  @UI.lineItem: [{ position: 90, label: 'SAP Plant' }]
+  SapPlant;
+
+  @UI.lineItem: [{ position: 100, label: 'Quantity' }]
+  Quantity;
+
+  @UI.lineItem: [{ position: 110, label: 'Rate (Tax Excl.)' }]
+  TaxExclusiveCost;
+
+  @UI.lineItem: [{ position: 120, label: 'Delivery Date' }]
+  @UI.selectionField: [{ position: 20 }]
+  DeliveryDate;
+
+  @UI.lineItem: [{ position: 130, label: 'Status' }]
+  @UI.selectionField: [{ position: 30 }]
+  Status;
+}

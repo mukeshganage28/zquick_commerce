@@ -1,0 +1,10 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_SHOPIFY_mapping alias ShopifyMapping
+{
+  use update;
+  use action createSalesOrder;
+  use action updateSalesOrder;
+  use action cancelSalesOrder;
+}

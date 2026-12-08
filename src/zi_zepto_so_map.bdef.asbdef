@@ -1,0 +1,13 @@
+unmanaged implementation in class zbp_i_zepto_so_map unique;
+strict ( 2 );
+
+define behavior for ZI_ZEPTO_SO_MAP alias ZeptoOrder
+lock master
+authorization master ( instance )
+{
+  action downloadZeptoData result [1] $self;
+
+  side effects {
+    action downloadZeptoData affects $self;
+  }
+}

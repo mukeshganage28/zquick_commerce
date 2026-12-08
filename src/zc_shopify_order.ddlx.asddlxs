@@ -1,0 +1,81 @@
+@Metadata.layer: #CUSTOMER
+annotate view ZC_SHOPIFY_ORDER with
+{
+  @UI.facet: [
+    { id: 'General',  purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Order', position: 10 },
+    { id: 'Billing',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      label: 'Billing', targetQualifier: 'Billing', position: 20 },
+    { id: 'Shipping', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      label: 'Shipping', targetQualifier: 'Shipping', position: 30 }
+  ]
+
+  @UI.hidden: true
+  Uuid;
+
+  @UI.lineItem: [ { position: 10 },
+                  { type: #FOR_ACTION, dataAction: 'createSalesOrder',
+                    label: 'Create Sales Order' } ]
+  @UI.identification: [ { position: 10 },
+                        { type: #FOR_ACTION, dataAction: 'createSalesOrder',
+                          label: 'Create Sales Order' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @EndUserText.label: 'Shopify Order ID'
+  ShopifyOrderId;
+
+  @UI.lineItem: [ { position: 20 } ]
+  @UI.identification: [ { position: 20 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  OrderNumber;
+
+  @UI.lineItem: [ { position: 30 } ]
+  @UI.identification: [ { position: 30 } ]
+  CreatedAt;
+
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  CustomerEmail;
+
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.identification: [ { position: 50 } ]
+  Sku;
+
+  @UI.lineItem: [ { position: 60 } ]
+  @UI.identification: [ { position: 60 } ]
+  LineItemQuantity;
+
+  @UI.lineItem: [ { position: 70 } ]
+  @UI.identification: [ { position: 70 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  SalesOrder;
+
+  @UI.lineItem: [ { position: 80, criticality: 'SoStatus' } ]
+  @UI.identification: [ { position: 80 } ]
+  @UI.selectionField: [ { position: 40 } ]
+  SoStatus;
+
+  @UI.identification: [ { position: 90 } ]
+  SoMessage;
+
+  @UI.fieldGroup: [ { qualifier: 'Billing', position: 10 } ]
+  BillingName;
+  @UI.fieldGroup: [ { qualifier: 'Billing', position: 20 } ]
+  BillingAddress1;
+  @UI.fieldGroup: [ { qualifier: 'Billing', position: 30 } ]
+  BillingCity;
+  @UI.fieldGroup: [ { qualifier: 'Billing', position: 40 } ]
+  BillingZip;
+  @UI.fieldGroup: [ { qualifier: 'Billing', position: 50 } ]
+  BillingPhone;
+
+  @UI.fieldGroup: [ { qualifier: 'Shipping', position: 10 } ]
+  ShippingName;
+  @UI.fieldGroup: [ { qualifier: 'Shipping', position: 20 } ]
+  ShippingAddress1;
+  @UI.fieldGroup: [ { qualifier: 'Shipping', position: 30 } ]
+  ShippingCity;
+  @UI.fieldGroup: [ { qualifier: 'Shipping', position: 40 } ]
+  ShippingZip;
+  @UI.fieldGroup: [ { qualifier: 'Shipping', position: 50 } ]
+  ShippingPhone;
+}

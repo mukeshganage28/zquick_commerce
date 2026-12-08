@@ -1,0 +1,77 @@
+managed implementation in class zbp_i_zepto_po unique;
+strict ( 2 );
+
+define behavior for ZI_ZEPTO_PO alias ZeptoPO
+persistent table zzepto_po
+lock master
+authorization master ( none )
+{
+  create;
+  update;
+  delete;
+
+  field ( mandatory : create, readonly : update )
+    PoCode,
+    SkuCode;
+
+  mapping for zzepto_po
+  {
+    PoCode                = po_code;
+    SkuCode               = sku_code;
+
+    ExpiryDate            = expiry_date;
+    Status                = status;
+    DeliveryDate          = delivery_date;
+    OrderDate             = order_date;
+    PdfFileName           = pdf_file_name;
+
+    EntityName            = entity_name;
+
+    VendorCode            = vendor_code;
+    VendorName            = vendor_name;
+
+    ToStoreCode           = to_store_code;
+    ToStoreName           = to_store_name;
+
+    StoreAddress          = store_address;
+    VendorAddress         = vendor_address;
+    VendorPinCode         = vendor_pin_code;
+    StoreBillingAddress   = store_billing_address;
+    StoreShippingAddress  = store_shipping_address;
+
+    EntityPan             = entity_pan;
+    VendorPan             = vendor_pan;
+    EntityGstin           = entity_gstin;
+    VendorGstin           = vendor_gstin;
+    IsInterstate          = is_interstate;
+
+    TotalQty              = total_qty;
+
+    ProductName           = product_name;
+    BrandName             = brand_name;
+    Quantity              = quantity;
+    Ean                   = ean;
+    Mrp                   = mrp;
+    CostPrice             = cost_price;
+
+    Margin                = margin;
+    DispatchMargin        = dispatch_margin;
+    OutboundMargin        = outbound_margin;
+    HoldingMargin         = holding_margin;
+    BfdMargin             = bfd_margin;
+
+    HsnCode               = hsn_code;
+    HsnText               = hsn_text;
+
+    IgstPercentage        = igst_percentage;
+    CgstPercentage        = cgst_percentage;
+    SgstPercentage        = sgst_percentage;
+    CessPercentage        = cess_percentage;
+    AbsoluteCess          = absolute_cess;
+
+    TotalAmount           = total_amount;
+    TaxExclusiveCost      = tax_exclusive_cost;
+
+    ExpiringUrlForPoPdf   = expiring_url_for_po_pdf;
+  }
+}

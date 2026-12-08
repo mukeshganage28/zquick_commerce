@@ -1,0 +1,27 @@
+unmanaged implementation in class zbp_i_zepto_hdr unique;
+strict ( 2 );
+
+define behavior for ZI_ZEPTO_HDR alias ZeptoHeader
+lock master
+authorization master ( instance )
+{
+field ( readonly ) ExportId, Description, Attachment, MimeType, FileName,LastGeneratedAt;
+  association _Items;
+}
+
+define behavior for ZI_ZEPTO_ITEM alias ZeptoItem
+lock dependent by _Header
+authorization dependent by _Header
+{
+  field ( readonly ) ExportId, PoCode, SkuCode;
+  association _Header;
+
+  action downloadZeptoData result [1] $self;
+  action createSalesOrder result [1] $self;
+
+  side effects {
+    action downloadZeptoData affects entity _Header;
+     action createSalesOrder affects $self;
+  }
+
+}

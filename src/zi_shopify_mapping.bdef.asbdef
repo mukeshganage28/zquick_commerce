@@ -1,0 +1,73 @@
+managed implementation in class zbp_i_shopify_mapping unique;
+
+strict ( 2 );
+
+define behavior for ZI_SHOPIFY_mAPPING alias ShopifymAPPING
+persistent table zshopify_order
+lock master
+authorization master ( global )
+{
+  internal create;
+  update ( features : instance );          // Edit button, only for EDIT rows
+
+  field ( numbering : managed, readonly ) Uuid;
+  field ( readonly ) Channel, CompanyCode, SalesOrg, PlantCode, CustomerCode,
+                     SalesOrderType, SapMaterial, SapCustomer, SapPlant,
+                     DistrChannel, Division, ActionCategory,
+                     SalesOrder, SoStatus, SoMessage;
+
+  action ( features : instance ) createSalesOrder result [1] $self;
+  action ( features : instance ) updateSalesOrder result [1] $self;
+  action ( features : instance ) cancelSalesOrder result [1] $self;
+  mapping for zshopify_order
+  {
+    Uuid                   = uuid;
+    ShopifyId              = id;
+    OrderNumber            = order_number;
+    ConfirmationNumber     = confirmation_number;
+    CreatedAt              = created_at;
+    CancelledAt            = cancelled_at;
+    CancelReason           = cancel_reason;
+    UpdatedDate            = updated_date;
+    UpdatedTime            = updated_time;
+    Tags                   = tags;
+    Method                 = method;
+    CurrentSubtotalPrice   = current_subtotal_price;
+    CurrentTotalDiscounts  = current_total_discounts;
+    CurrentTotalTax        = current_total_tax;
+    TotalLineItemsPrice    = total_line_items_price;
+    TotalShippingAmount    = total_shipping_amount;
+    TaxLineTitle           = tax_line_title;
+    LineItemId             = line_item_id;
+    LineItemQuantity       = line_item_quantity;
+    LineItemFulfillableQty = line_item_fulfillable_qty;
+    ProductId              = product_id;
+    Sku                    = sku;
+    CustomerEmail          = customer_email;
+    CustomerPhone          = customer_phone;
+    BillingName            = billing_name;
+    BillingAddress1        = billing_address1;
+    BillingCity            = billing_city;
+    BillingZip             = billing_zip;
+    BillingProvinceCode    = billing_province_code;
+    BillingCountryCode     = billing_country_code;
+    BillingPhone           = billing_phone;
+    ShippingName           = shipping_name;
+    ShippingAddress1       = shipping_address1;
+    ShippingCity           = shipping_city;
+    ShippingZip            = shipping_zip;
+    ShippingProvinceCode   = shipping_province_code;
+    ShippingCountryCode    = shipping_country_code;
+    ShippingPhone          = shipping_phone;
+    CustDefName            = cust_def_name;
+    CustDefAddress1        = cust_def_address1;
+    CustDefCity            = cust_def_city;
+    CustDefZip             = cust_def_zip;
+    CustDefProvinceCode    = cust_def_province_code;
+    CustDefCountryCode     = cust_def_country_code;
+    CustDefPhone           = cust_def_phone;
+    SalesOrder             = sales_order;
+    SoStatus               = so_status;
+    SoMessage              = so_message;
+  }
+}

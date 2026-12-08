@@ -1,0 +1,4 @@
+@EndUserText.label: 'Blinkit Purchase Order Web API'
+define service ZAPI_BLINKIT_PO {
+  expose ZC_BLINKIT_PO as BlinkitPO;
+}

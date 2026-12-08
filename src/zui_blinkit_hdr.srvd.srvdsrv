@@ -1,0 +1,5 @@
+@EndUserText.label: 'Blinkit Sales Order Export Service'
+define service ZUI_BLINKIT_HDR {
+  expose ZC_BLINKIT_HDR  as BlinkitExport;
+  expose ZC_BLINKIT_ITEM as BlinkitItems;
+}

@@ -1,0 +1,42 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Blinkit Export',
+    typeNamePlural: 'Blinkit Exports',
+    title: { type: #STANDARD, value: 'Description' }
+  }
+}
+annotate entity ZC_BLINKIT_HDR with
+{
+  @UI.facet: [
+    { id: 'ExcelDownload',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Generated Excel File',
+      position: 10 },
+    { id: 'BlinkitItems',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'Blinkit PO Items',
+      position: 20,
+      targetElement: '_Items' }
+  ]
+  
+  @UI.identification: [{ position: 20, label: 'Generated On' }]
+LastGeneratedAt;
+
+  @UI.lineItem: [{ position: 10, label: 'Export ID' }]
+  ExportId;
+
+  @UI.lineItem: [{ position: 20, label: 'Description' }]
+  Description;
+
+  @UI.identification: [{ position: 10, label: 'Download Blinkit Data' }]
+  Attachment;
+
+  @UI.hidden: true
+  MimeType;
+
+  @UI.hidden: true
+  FileName;
+}

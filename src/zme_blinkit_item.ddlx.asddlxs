@@ -1,0 +1,61 @@
+@Metadata.layer: #CORE
+annotate entity ZC_BLINKIT_ITEM with
+{
+  @UI.hidden: true
+  ExportId;
+
+  @UI.lineItem: [
+  { position: 10, label: 'Blinkit PO' },
+//  { type: #FOR_ACTION,
+//    dataAction: 'downloadBlinkitData',
+//    label: 'Download Blinkit Data',
+//    invocationGrouping: #CHANGE_SET },
+  { type: #FOR_ACTION,
+    dataAction: 'createSalesOrder',
+    label: 'Create Sales Order',
+    invocationGrouping: #CHANGE_SET }
+]
+  PoNumber;
+
+  @UI.lineItem: [{ position: 20, label: 'Blinkit Item ID' }]
+  ItemId;
+
+  @UI.lineItem: [{ position: 30, label: 'Order Type' }]
+  SalesOrderType;
+
+  @UI.lineItem: [{ position: 40, label: 'Sales Org' }]
+  SalesOrg;
+
+  @UI.lineItem: [{ position: 50, label: 'Distr. Channel' }]
+  DistrChannel;
+
+  @UI.lineItem: [{ position: 60, label: 'Division' }]
+  Division;
+
+  @UI.lineItem: [{ position: 70, label: 'SAP Customer' }]
+  SoldToParty;
+
+  @UI.lineItem: [{ position: 80, label: 'SAP Material' }]
+  SapMaterial;
+
+  @UI.lineItem: [{ position: 90, label: 'SAP Plant' }]
+  SapPlant;
+
+  @UI.lineItem: [{ position: 100, label: 'Units Ordered' }]
+  UnitsOrdered;
+
+  @UI.lineItem: [{ position: 110, label: 'Basic Price' }]
+  BasicPrice;
+
+  @UI.lineItem: [{ position: 120, label: 'Delivery Date' }]
+  DeliveryDate;
+
+  @UI.lineItem: [{ position: 130, label: 'Outlet ID' }]
+  OutletId;
+  
+  @UI.lineItem: [{ position: 140, label: 'Status' }]
+  Status;
+
+  @UI.lineItem: [{ position: 150, label: 'SAP Sales Order' }]
+  SalesOrder;
+}

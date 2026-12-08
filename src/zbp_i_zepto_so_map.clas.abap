@@ -1,0 +1,5 @@
+CLASS zbp_i_zepto_so_map DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_zepto_so_map.
+ENDCLASS.
+
+CLASS zbp_i_zepto_so_map IMPLEMENTATION.
+ENDCLASS.

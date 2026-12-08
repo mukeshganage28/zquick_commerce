@@ -1,0 +1,5 @@
+@EndUserText.label: 'Zepto Sales Order Export Service'
+define service ZUI_ZEPTO_SO_MAP {
+  expose ZC_ZEPTO_HDR  as ZeptoExport;
+  expose ZC_ZEPTO_ITEM as ZeptoItems;
+}

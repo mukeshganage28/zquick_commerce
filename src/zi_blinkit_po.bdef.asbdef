@@ -1,0 +1,64 @@
+managed implementation in class zbp_i_blinkit_po unique;
+strict ( 2 );
+
+define behavior for ZI_BLINKIT_PO alias BlinkitPO
+persistent table zblinkit_po
+lock master
+authorization master ( none )
+{
+  create;
+  update;
+  delete;
+
+  field ( mandatory : create, readonly : update )
+    PoNumber,
+    ItemId;
+
+  mapping for zblinkit_po
+  {
+    PoNumber             = po_number;
+    ItemId               = item_id;
+
+    BuyerDestCity        = buyer_dest_city;
+    BuyerDestCountry     = buyer_dest_country;
+    BuyerDestLine1       = buyer_dest_line1;
+    BuyerDestLine2       = buyer_dest_line2;
+    BuyerDestPostalCode  = buyer_dest_postal_code;
+    BuyerDestState       = buyer_dest_state;
+
+    BuyerGstin           = buyer_gstin;
+    BuyerName            = buyer_name;
+
+    BuyerRegCity         = buyer_reg_city;
+    BuyerRegCountry      = buyer_reg_country;
+    BuyerRegLine1        = buyer_reg_line1;
+    BuyerRegLine2        = buyer_reg_line2;
+    BuyerRegPostalCode   = buyer_reg_postal_code;
+    BuyerRegState        = buyer_reg_state;
+
+    DeliveryDate         = delivery_date;
+    ExpiryDate           = expiry_date;
+    IssueDate            = issue_date;
+    OutletId             = outlet_id;
+
+    SupplierGstin        = supplier_gstin;
+    SupplierName         = supplier_name;
+    SupplierPan          = supplier_pan;
+
+    TotalAmount          = total_amount;
+    TotalQty             = total_qty;
+    TotalSku             = total_sku;
+
+    VendorId             = vendor_id;
+
+    BasicPrice           = basic_price;
+    HsnCode              = hsn_code;
+
+    CessPercentage       = cess_percentage;
+    CgstPercentage       = cgst_percentage;
+    IgstPercentage       = igst_percentage;
+    SgstPercentage       = sgst_percentage;
+
+    UnitsOrdered         = units_ordered;
+  }
+}

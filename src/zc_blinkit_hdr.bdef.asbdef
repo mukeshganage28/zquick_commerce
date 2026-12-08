@@ -1,0 +1,15 @@
+projection;
+strict ( 2 );
+use side effects;
+
+define behavior for ZC_BLINKIT_HDR alias BlinkitHeader
+{
+  use association _Items;
+}
+
+define behavior for ZC_BLINKIT_ITEM alias BlinkitItem
+{
+  use association _Header;
+  use action downloadBlinkitData;
+  use action createSalesOrder;
+}
